@@ -93,20 +93,36 @@
       }
     }
 
-    /* Static Top Banner (Zero GPU Layer Overhead) */
+    /* Smooth, Continuous Scrolling Marquee Top Bar */
     .top-bar {
       background: var(--pink);
       color: var(--white);
       font-family: 'Anton', sans-serif;
       font-size: 14px;
       letter-spacing: 1.2px;
-      padding: 8px 10px;
+      padding: 8px 0;
       border: 2px solid var(--black);
       margin-bottom: 14px;
-      text-align: center;
       overflow: hidden;
       white-space: nowrap;
+      display: flex;
       user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee-track span {
+      padding-right: 44px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
 
     .top-bar a,
@@ -705,6 +721,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
       .hero-book-img,
       .book-dot {
         transition: none;
@@ -717,7 +736,16 @@
   <main class="container">
     
     <div class="top-bar">
-      HOTEL CREATIVE // DON'T CALL
+      <div class="marquee-track">
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+        <span>HOTEL CREATIVE // DON'T CALL</span>
+      </div>
     </div>
 
     <h1>HOTEL'S 15TH ANNIVERSARY COLLECTION</h1>
@@ -1104,7 +1132,6 @@
     const addressInput = document.getElementById('address');
 
     function formatUkPostcodesInText(text) {
-      // Matches standard UK postcode patterns (e.g. ec1a1bb, sw1a 2aa, m1 1ae, b33 8th)
       return text.replace(/\b([a-z]{1,2}\d[a-z\d]?)\s*(\d[a-z]{2})\b/gi, (_, outward, inward) => {
         return outward.toUpperCase() + ' ' + inward.toUpperCase();
       });
@@ -1115,14 +1142,12 @@
       if (!val) return { valid: true };
 
       if (val.includes('@')) {
-        // Basic email validation catching typos like "alex@agency" without a TLD
         const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val);
         return emailOk
           ? { valid: true }
           : { valid: false, message: 'PLEASE ENTER A VALID EMAIL ADDRESS (E.G. ALEX@AGENCY.COM) OR MOBILE NUMBER.' };
       }
 
-      // Phone number check: must have 7–15 digits and only valid phone punctuation
       const digitsOnly = val.replace(/\D/g, '');
       const charsOk = /^[+\d\s().-]+$/.test(val);
       if (charsOk && digitsOnly.length >= 7 && digitsOnly.length <= 15) {
@@ -1140,7 +1165,6 @@
       if (!trimmed) {
         return { valid: false, message: 'PLEASE ENTER YOUR DELIVERY ADDRESS.' };
       }
-      // Require at least 2 parts (e.g. street + town/postcode) and at least one number or postcode
       const parts = trimmed.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
       const hasNumberOrPostcode = /\d/.test(trimmed);
       if (trimmed.length < 10 || (parts.length < 2 && !hasNumberOrPostcode)) {
@@ -1268,7 +1292,6 @@
         return;
       }
 
-      // Auto-format UK postcodes before validating & submitting
       addressInput.value = formatUkPostcodesInText(addressInput.value);
       const addressCheck = validateDeliveryAddress(addressInput.value);
       if (!addressCheck.valid) {
