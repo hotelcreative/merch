@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
   <title>HOTEL CREATIVE // 15TH ANNIVERSARY COLLECTION</title>
 
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Non-blocking Google Fonts + Priority Hero Book Preload -->
+  <!-- Non-blocking Google Fonts + Priority Hero Book Preloads -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=block" media="print" onload="this.media='all'">
@@ -30,6 +30,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap">
   </noscript>
   <link rel="preload" as="image" href="hotel_book.png" fetchpriority="high">
+  <link rel="preload" as="image" href="open_page1.png">
+  <link rel="preload" as="image" href="hotel_book_back.png">
 
   <style>
     :root {
@@ -51,6 +53,7 @@
     html {
       background-color: var(--pink);
       touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -59,11 +62,12 @@
       background-size: 8px 8px;
       font-family: 'Space Mono', monospace;
       color: var(--black);
-      padding: 24px 14px 48px;
+      padding: 24px 14px calc(48px + env(safe-area-inset-bottom));
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     button, input, select, textarea {
@@ -79,6 +83,17 @@
       padding: 20px;
     }
 
+    @media (max-width: 480px) {
+      body {
+        padding: 10px 8px calc(36px + env(safe-area-inset-bottom));
+      }
+      .container {
+        border-width: 3px;
+        box-shadow: 5px 5px 0px var(--black);
+        padding: 12px;
+      }
+    }
+
     /* Smooth, Long-Cycle, Non-Pausing Marquee Top Bar */
     .top-bar {
       background: var(--pink);
@@ -88,7 +103,7 @@
       letter-spacing: 1.2px;
       padding: 8px 0;
       border: 2px solid var(--black);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow: hidden;
       white-space: nowrap;
       display: flex;
@@ -120,29 +135,31 @@
       cursor: default;
     }
 
+    /* Bold Full-Width Headline Scaled for iPhone & Desktop */
     h1 {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(34px, 6.5vw, 52px);
+      font-size: clamp(42px, 11.2vw, 56px);
       text-align: center;
       color: var(--pink);
-      line-height: 0.98;
-      letter-spacing: 1px;
+      line-height: 0.94;
+      letter-spacing: 0.8px;
       text-shadow: 2.5px 2.5px 0 var(--black);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      text-wrap: balance;
     }
 
     .notice-box {
       background: var(--black);
       color: var(--yellow);
       font-family: 'Anton', sans-serif;
-      font-size: clamp(12px, 2.6vw, 15px);
-      letter-spacing: 0.9px;
+      font-size: clamp(13px, 3.4vw, 15px);
+      letter-spacing: 0.8px;
       line-height: 1.35;
       text-align: center;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border: 2px solid var(--pink);
       box-shadow: 3px 3px 0px var(--black);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-title {
@@ -152,10 +169,10 @@
       background: var(--pink);
       color: var(--white);
       display: inline-block;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border: 2px solid var(--black);
       box-shadow: 2px 2px 0px var(--black);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* =========================================================
@@ -165,8 +182,8 @@
       border: 3px solid var(--black);
       background: var(--light-pink);
       box-shadow: 5px 5px 0px var(--black);
-      padding: 14px;
-      margin-bottom: 28px;
+      padding: 12px;
+      margin-bottom: 26px;
     }
 
     .hero-book-stage {
@@ -186,7 +203,7 @@
 
     @media (max-width: 520px) {
       .hero-book-stage {
-        height: 380px;
+        height: 365px;
       }
     }
 
@@ -200,7 +217,7 @@
       outline-offset: 2px;
     }
 
-    /* Single-layer compositing: only active page is visible in GPU memory */
+    /* Mobile-GPU-pinned layers: keeps iOS Safari from unloading textures between taps */
     .hero-book-stage > img.book-page {
       position: absolute;
       inset: 6px 10px 10px 10px;
@@ -209,30 +226,28 @@
       object-fit: contain;
       display: block;
       z-index: 2;
-      opacity: 0;
-      visibility: hidden;
+      opacity: 0.001;
       pointer-events: none;
-      transform: translate3d(0, 0, 0) scale(0.98);
-      filter: drop-shadow(0px 8px 10px rgba(0, 0, 0, 0.24));
+      transform: translate3d(0, 0, 0) scale(0.985);
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      filter: drop-shadow(0px 6px 8px rgba(0, 0, 0, 0.22));
       transition:
-        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0.26s;
+        opacity 0.15s ease-out,
+        transform 0.18s ease-out;
     }
 
     .hero-book-stage > img.book-page.is-active {
       opacity: 1;
-      visibility: visible;
       z-index: 3;
       transform: translate3d(0, 0, 0) scale(1);
-      transition:
-        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0s;
     }
 
-    .hero-book-stage:hover > img.book-page.is-active {
-      transform: translate3d(0, 0, 0) scale(1.025);
+    @media (hover: hover) {
+      .hero-book-stage:hover > img.book-page.is-active {
+        transform: translate3d(0, 0, 0) scale(1.025);
+      }
     }
 
     /* View Indicator Dots Top-Right */
@@ -242,18 +257,18 @@
       right: 10px;
       z-index: 5;
       display: flex;
-      gap: 5px;
+      gap: 6px;
       background: var(--black);
-      padding: 5px 7px;
+      padding: 6px 8px;
       border: 1.5px solid var(--white);
       pointer-events: none;
     }
 
     .book-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       background: #555;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .book-dot.is-active {
@@ -265,31 +280,37 @@
       margin-bottom: 14px;
     }
 
-    /* Clickable Black Divider Toggle Button */
+    /* Clickable Black Divider Toggle Button (44px+ Mobile Tap Height) */
     .bonus-toggle-btn {
       width: 100%;
+      min-height: 44px;
       background: var(--black);
       color: var(--white);
       font-family: 'Anton', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.8px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border: 2px solid var(--black);
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      transition: background 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s ease, transform 0.08s ease;
     }
 
     .bonus-toggle-btn:hover {
       background: #1c1c1c;
     }
 
+    .bonus-toggle-btn:active {
+      transform: translateY(1px);
+    }
+
     .bonus-toggle-status {
       color: var(--yellow);
       font-family: 'Space Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
     }
 
@@ -315,16 +336,23 @@
       cursor: zoom-in;
       text-align: left;
       font-family: 'Space Mono', monospace;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    .bonus-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0px var(--black);
+    @media (hover: hover) {
+      .bonus-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0px var(--black);
+      }
+      .bonus-card:hover .bonus-img-box img {
+        transform: scale(1.06);
+      }
     }
 
-    .bonus-card:hover .bonus-img-box img {
-      transform: scale(1.06);
+    .bonus-card:active {
+      transform: translate(1px, 1px);
+      background: var(--light-pink);
     }
 
     .bonus-img-box {
@@ -343,7 +371,7 @@
 
     @media (max-width: 440px) {
       .bonus-img-box {
-        height: 100px;
+        height: 105px;
       }
     }
 
@@ -362,7 +390,7 @@
       color: var(--pink);
       letter-spacing: 0.4px;
       line-height: 1.1;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .bonus-desc {
@@ -374,13 +402,13 @@
     }
 
     /* =========================================================
-       FLOATING PNG-ONLY ZOOM OVERLAY (LARGER POPUP)
+       FLOATING PNG-ONLY ZOOM OVERLAY
        ========================================================= */
     .png-zoom-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -388,6 +416,8 @@
       padding: 20px;
       cursor: zoom-out;
       user-select: none;
+      overscroll-behavior: contain;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .png-zoom-overlay[hidden] {
@@ -396,7 +426,7 @@
 
     .png-zoom-overlay img {
       width: min(88vw, 520px);
-      height: min(74vh, 520px);
+      height: min(68vh, 520px);
       object-fit: contain;
       display: block;
       filter: drop-shadow(0px 18px 24px rgba(0, 0, 0, 0.65));
@@ -409,7 +439,7 @@
       color: var(--yellow);
       border: 2px solid var(--pink);
       box-shadow: 3px 3px 0px var(--black);
-      padding: 6px 14px;
+      padding: 7px 14px;
       font-family: 'Anton', sans-serif;
       font-size: 18px;
       letter-spacing: 0.8px;
@@ -429,13 +459,13 @@
     }
 
     /* =========================================================
-       SECTION 2: SELECTABLE 2x2 MERCH GRID
+       SECTION 2: SELECTABLE MERCH GRID
        ========================================================= */
     .product-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       content-visibility: auto;
       contain-intrinsic-size: 620px;
     }
@@ -448,6 +478,7 @@
     @media (max-width: 520px) {
       .product-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
         contain-intrinsic-size: 1240px;
       }
     }
@@ -458,14 +489,24 @@
       cursor: pointer;
       background: var(--white);
       position: relative;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .product-card:hover {
-      background: var(--light-pink);
+    @media (hover: hover) {
+      .product-card:hover {
+        background: var(--light-pink);
+      }
+      .product-card:hover .product-img-box img {
+        transform: scale(1.05);
+      }
+    }
+
+    .product-card:active {
+      transform: translate(1px, 1px);
     }
 
     .product-card input[type="radio"] {
@@ -473,7 +514,7 @@
       top: 16px;
       right: 16px;
       accent-color: var(--pink);
-      transform: scale(1.35);
+      transform: scale(1.45);
       z-index: 5;
       cursor: pointer;
     }
@@ -499,6 +540,12 @@
       position: relative;
     }
 
+    @media (max-width: 520px) {
+      .product-img-box {
+        height: 215px;
+      }
+    }
+
     .product-img-box img {
       width: 100%;
       height: 100%;
@@ -521,10 +568,6 @@
       pointer-events: none;
     }
 
-    .product-card:hover .product-img-box img {
-      transform: scale(1.05);
-    }
-
     .flip-btn {
       position: absolute;
       bottom: 8px;
@@ -534,17 +577,19 @@
       color: var(--white);
       font-family: 'Space Mono', monospace;
       font-weight: 700;
-      font-size: 9px;
+      font-size: 10px;
       letter-spacing: 0.4px;
       line-height: 1;
-      padding: 5px 8px;
+      padding: 8px 11px;
       border: 1.5px solid var(--white);
       box-shadow: 2px 2px 0px var(--black);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       transition: background 0.1s ease, color 0.1s ease;
     }
 
-    .flip-btn:hover {
+    .flip-btn:hover,
+    .flip-btn:active {
       background: var(--pink);
       color: var(--white);
       border-color: var(--black);
@@ -574,23 +619,30 @@
       color: #444;
     }
 
-    /* Custom Brutalist Select Dropdown */
+    /* Custom Brutalist Select Dropdown (16px on mobile prevents iOS Safari auto-zoom) */
     select {
       width: 100%;
-      padding: 8px 28px 8px 9px;
+      min-height: 44px;
+      padding: 10px 32px 10px 10px;
       border: 2px solid var(--black);
       font-family: 'Space Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--black);
       background-color: var(--white);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000000' d='M2 4l4 5 4-5z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 8px center;
+      background-position: right 10px center;
       appearance: none;
       -webkit-appearance: none;
       margin-top: 4px;
       cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      select {
+        font-size: 16px;
+      }
     }
 
     /* =========================================================
@@ -602,24 +654,27 @@
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       text-transform: uppercase;
     }
 
     .field input, .field textarea {
       width: 100%;
+      min-height: 46px;
       border: 2px solid var(--black);
+      border-radius: 0;
       padding: 12px 10px;
       font-family: 'Space Mono', monospace;
-      font-size: 14px;
+      font-size: 16px;
       background: var(--white);
+      -webkit-appearance: none;
     }
 
     .field input:focus, .field textarea:focus, select:focus {
@@ -629,7 +684,7 @@
     }
 
     .field textarea {
-      min-height: 76px;
+      min-height: 84px;
       resize: vertical;
     }
 
@@ -649,16 +704,18 @@
 
     .submit-btn {
       width: 100%;
+      min-height: 58px;
       background: var(--pink);
       color: var(--white);
       font-family: 'Anton', sans-serif;
-      font-size: clamp(28px, 6vw, 42px);
+      font-size: clamp(28px, 7.5vw, 42px);
       letter-spacing: 1.5px;
       padding: 14px;
       border: 3px solid var(--black);
       box-shadow: 5px 5px 0px var(--black);
       cursor: pointer;
       margin-top: 14px;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
     }
 
@@ -682,14 +739,14 @@
     .success-screen {
       display: none;
       text-align: center;
-      padding: 20px 10px 8px;
+      padding: 20px 6px 8px;
     }
 
     .success-badge {
       background: var(--pink);
       color: var(--white);
       font-family: 'Anton', sans-serif;
-      font-size: clamp(28px, 6vw, 40px);
+      font-size: clamp(32px, 8vw, 42px);
       display: inline-block;
       padding: 10px 20px;
       border: 3px solid var(--black);
@@ -758,6 +815,7 @@
 
     .support-footer a {
       display: inline-block;
+      padding: 4px 0;
       color: var(--pink-dark);
       text-decoration: underline;
       font-weight: 700;
@@ -820,8 +878,8 @@
           </div>
 
           <img src="hotel_book.png" id="book-front" class="book-page is-active" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Title Cover">
-          <img src="open_page1.png" id="book-open" class="book-page" decoding="async" alt="Hotel 15 Anniversary Book Open Page">
-          <img src="hotel_book_back.png" id="book-back" class="book-page" decoding="async" alt="Hotel 15 Anniversary Book Back Cover">
+          <img src="open_page1.png" id="book-open" class="book-page" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Open Page">
+          <img src="hotel_book_back.png" id="book-back" class="book-page" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Back Cover">
         </div>
 
         <div class="hero-book-meta">
@@ -939,27 +997,27 @@
 
         <div class="field">
           <label for="name">Full Name *</label>
-          <input type="text" id="name" name="name" autocomplete="name" required placeholder="Alex Miller">
+          <input type="text" id="name" name="name" autocomplete="name" enterkeyhint="next" required placeholder="Alex Miller">
         </div>
 
         <div class="field">
           <label for="company">Company / Agency (Optional)</label>
-          <input type="text" id="company" name="company" autocomplete="organization" placeholder="Agency Name">
+          <input type="text" id="company" name="company" autocomplete="organization" enterkeyhint="next" placeholder="Agency Name">
         </div>
 
         <div class="field">
           <label for="contact">Email or Mobile (Optional — For Courier Alerts)</label>
-          <input type="text" id="contact" name="courier_contact" autocomplete="email" placeholder="alex@agency.com or 07700 900000">
+          <input type="text" id="contact" name="courier_contact" autocomplete="email" enterkeyhint="next" placeholder="alex@agency.com or 07700 900000">
         </div>
 
         <div class="field">
           <label for="address">Delivery Address *</label>
-          <textarea id="address" name="address" autocomplete="street-address" required placeholder="Street address, building/flat, city, and postcode"></textarea>
+          <textarea id="address" name="address" autocomplete="street-address" enterkeyhint="next" required placeholder="Street address, building/flat, city, and postcode"></textarea>
         </div>
 
         <div class="field">
           <label for="notes">Delivery Notes (Optional)</label>
-          <input type="text" id="notes" name="delivery_notes" placeholder="e.g. Leave with reception">
+          <input type="text" id="notes" name="delivery_notes" enterkeyhint="done" placeholder="e.g. Leave with reception">
         </div>
 
         <div id="error-banner" class="error-banner" role="alert"></div>
@@ -992,9 +1050,7 @@
   </div>
 
   <script>
-    const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-
-    // Hero Book Smooth Crossfade Flip + Touch Swipe Support
+    // Hero Book Smooth Crossfade Flip + Touch Swipe Support (Pre-decoded in GPU VRAM)
     const bookImgBox = document.getElementById('book-img-box');
     const bookDots = document.querySelectorAll('.book-dot');
     const bookViews = [
@@ -1003,11 +1059,8 @@
       document.getElementById('book-back')
     ];
 
-    // Pre-decode secondary book views during idle time so first paint isn't blocked
-    scheduleIdle(() => {
-      for (let i = 1; i < bookViews.length; i++) {
-        if (bookViews[i].decode) bookViews[i].decode().catch(() => {});
-      }
+    bookViews.forEach(img => {
+      if (img.decode) img.decode().catch(() => {});
     });
 
     let currentBookIndex = 0;
@@ -1071,7 +1124,7 @@
       }
     });
 
-    // Floating PNG-Only Zoom with Focus Management
+    // Floating PNG-Only Zoom with Focus Management & Body Scroll Lock
     const pngZoomOverlay = document.getElementById('png-zoom-overlay');
     const pngZoomImg = document.getElementById('png-zoom-img');
     const pngZoomLabel = document.getElementById('png-zoom-label');
@@ -1084,12 +1137,14 @@
       pngZoomImg.alt = title;
       pngZoomLabel.textContent = title;
       pngZoomOverlay.hidden = false;
+      document.body.style.overflow = 'hidden';
       pngZoomOverlay.focus();
     }
 
     function closePngZoom() {
       pngZoomOverlay.hidden = true;
       pngZoomImg.src = '';
+      document.body.style.overflow = '';
       if (lastFocusedTrigger) lastFocusedTrigger.focus();
     }
 
