@@ -6,10 +6,9 @@
   <meta name="format-detection" content="telephone=no">
   <title>HOTEL CREATIVE // 15TH ANNIVERSARY COLLECTION</title>
 
-  <!-- Absolute Favicon Links with Cache-Buster -->
-  <link rel="icon" type="image/png" sizes="512x512" href="https://hotelcreative.github.io/merch/favicon.png?v=5">
-  <link rel="shortcut icon" type="image/png" href="https://hotelcreative.github.io/merch/favicon.png?v=5">
-  <link rel="apple-touch-icon" href="https://hotelcreative.github.io/merch/favicon.png?v=5">
+  <!-- Absolute Favicon Links -->
+  <link rel="icon" type="image/png" href="https://hotelcreative.github.io/merch/favicon.png?v=6">
+  <link rel="apple-touch-icon" href="https://hotelcreative.github.io/merch/favicon.png?v=6">
 
   <!-- Open Graph / Social Link Preview Tags -->
   <meta name="description" content="Claim your complimentary Hotel Creative 15th Anniversary gift package — Hotel 15 Anniversary Book, Bob The Fob, Tape Measure & your choice of merch.">
@@ -22,16 +21,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Non-blocking Google Fonts + Priority Hero Book Preloads -->
+  <!-- Non-blocking Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=block" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap">
   </noscript>
-  <link rel="preload" as="image" href="hotel_book.png" fetchpriority="high">
-  <link rel="preload" as="image" href="open_page1.png">
-  <link rel="preload" as="image" href="hotel_book_back.png">
 
   <style>
     :root {
@@ -41,7 +37,6 @@
       --white: #ffffff;
       --light-pink: #ffeef8;
       --yellow: #ffe600;
-      --stage-gradient: radial-gradient(circle at 50% 48%, #fff7fc 0%, #ffc6e8 52%, #ff79cb 100%);
     }
 
     *, *::before, *::after {
@@ -58,8 +53,6 @@
 
     body {
       background-color: var(--pink);
-      background-image: radial-gradient(var(--pink-dark) 19%, transparent 20%);
-      background-size: 8px 8px;
       font-family: 'Space Mono', monospace;
       color: var(--black);
       padding: 24px 14px calc(48px + env(safe-area-inset-bottom));
@@ -67,7 +60,13 @@
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      overflow-x: hidden;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        background-image: radial-gradient(var(--pink-dark) 19%, transparent 20%);
+        background-size: 8px 8px;
+      }
     }
 
     button, input, select, textarea {
@@ -94,36 +93,20 @@
       }
     }
 
-    /* Smooth, Long-Cycle, Non-Pausing Marquee Top Bar */
+    /* Static Top Banner (Zero GPU Layer Overhead) */
     .top-bar {
       background: var(--pink);
       color: var(--white);
       font-family: 'Anton', sans-serif;
       font-size: 14px;
       letter-spacing: 1.2px;
-      padding: 8px 0;
+      padding: 8px 10px;
       border: 2px solid var(--black);
       margin-bottom: 14px;
+      text-align: center;
       overflow: hidden;
       white-space: nowrap;
-      display: flex;
       user-select: none;
-    }
-
-    .marquee-track {
-      display: flex;
-      flex-shrink: 0;
-      width: max-content;
-      animation: marqueeScroll 34s linear infinite;
-    }
-
-    .marquee-track span {
-      padding-right: 44px;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-100%, 0, 0); }
     }
 
     .top-bar a,
@@ -135,7 +118,6 @@
       cursor: default;
     }
 
-    /* Bold Full-Width Headline Scaled for iPhone & Desktop */
     h1 {
       font-family: 'Anton', sans-serif;
       font-size: clamp(42px, 11.2vw, 56px);
@@ -145,7 +127,6 @@
       letter-spacing: 0.8px;
       text-shadow: 2.5px 2.5px 0 var(--black);
       margin-bottom: 14px;
-      text-wrap: balance;
     }
 
     .notice-box {
@@ -156,7 +137,7 @@
       letter-spacing: 0.8px;
       line-height: 1.35;
       text-align: center;
-      padding: 10px 10px;
+      padding: 10px;
       border: 2px solid var(--pink);
       box-shadow: 3px 3px 0px var(--black);
       margin-bottom: 22px;
@@ -189,16 +170,24 @@
     .hero-book-stage {
       width: 100%;
       height: 485px;
-      background: var(--stage-gradient);
+      background-color: #ffd3ee;
       border: 2px solid var(--black);
       margin-bottom: 12px;
       overflow: hidden;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
       cursor: pointer;
       user-select: none;
-      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
-      contain: strict;
+    }
+
+    @media (min-width: 769px) {
+      .hero-book-stage {
+        background: radial-gradient(circle at 50% 48%, #fff7fc 0%, #ffc6e8 52%, #ff79cb 100%);
+      }
     }
 
     @media (max-width: 520px) {
@@ -207,50 +196,29 @@
       }
     }
 
-    .hero-book-stage:focus-visible,
-    .bonus-toggle-btn:focus-visible,
-    .bonus-card:focus-visible,
-    .png-zoom-overlay:focus-visible,
-    .flip-btn:focus-visible,
-    .submit-btn:focus-visible {
-      outline: 3px solid var(--yellow);
-      outline-offset: 2px;
-    }
-
-    /* Mobile-GPU-pinned layers: keeps iOS Safari from unloading textures between taps */
-    .hero-book-stage > img.book-page {
-      position: absolute;
-      inset: 6px 10px 10px 10px;
-      width: calc(100% - 20px);
-      height: calc(100% - 16px);
+    /* Memory-Safe Single-Image Fade & Micro-Scale Transition */
+    .hero-book-img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       display: block;
-      z-index: 2;
-      opacity: 0.001;
       pointer-events: none;
-      transform: translate3d(0, 0, 0) scale(0.985);
-      will-change: opacity, transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      filter: drop-shadow(0px 6px 8px rgba(0, 0, 0, 0.22));
-      transition:
-        opacity 0.15s ease-out,
-        transform 0.18s ease-out;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.14s ease-out, transform 0.16s ease-out;
     }
 
-    .hero-book-stage > img.book-page.is-active {
-      opacity: 1;
-      z-index: 3;
-      transform: translate3d(0, 0, 0) scale(1);
+    .hero-book-img.is-fading {
+      opacity: 0.18;
+      transform: scale(0.975);
     }
 
     @media (hover: hover) {
-      .hero-book-stage:hover > img.book-page.is-active {
-        transform: translate3d(0, 0, 0) scale(1.025);
+      .hero-book-stage:hover .hero-book-img:not(.is-fading) {
+        transform: scale(1.02);
       }
     }
 
-    /* View Indicator Dots Top-Right */
     .book-dots {
       position: absolute;
       top: 10px;
@@ -268,19 +236,17 @@
       width: 8px;
       height: 8px;
       background: #555;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
     }
 
     .book-dot.is-active {
       background: var(--yellow);
-      transform: scale(1.2);
     }
 
     .hero-book-meta {
       margin-bottom: 14px;
     }
 
-    /* Clickable Black Divider Toggle Button (44px+ Mobile Tap Height) */
     .bonus-toggle-btn {
       width: 100%;
       min-height: 44px;
@@ -296,15 +262,6 @@
       justify-content: space-between;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.12s ease, transform 0.08s ease;
-    }
-
-    .bonus-toggle-btn:hover {
-      background: #1c1c1c;
-    }
-
-    .bonus-toggle-btn:active {
-      transform: translateY(1px);
     }
 
     .bonus-toggle-status {
@@ -314,7 +271,6 @@
       font-weight: 700;
     }
 
-    /* Collapsible Side-by-Side Accessory Cards */
     .bonus-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -337,28 +293,12 @@
       text-align: left;
       font-family: 'Space Mono', monospace;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    @media (hover: hover) {
-      .bonus-card:hover {
-        transform: translate(-2px, -2px);
-        box-shadow: 4px 4px 0px var(--black);
-      }
-      .bonus-card:hover .bonus-img-box img {
-        transform: scale(1.06);
-      }
-    }
-
-    .bonus-card:active {
-      transform: translate(1px, 1px);
-      background: var(--light-pink);
     }
 
     .bonus-img-box {
       width: 100%;
-      height: 120px;
-      background: var(--stage-gradient);
+      height: 115px;
+      background-color: #ffd3ee;
       border: 2px solid var(--black);
       margin-bottom: 8px;
       display: flex;
@@ -366,13 +306,6 @@
       justify-content: center;
       padding: 8px;
       overflow: hidden;
-      position: relative;
-    }
-
-    @media (max-width: 440px) {
-      .bonus-img-box {
-        height: 105px;
-      }
     }
 
     .bonus-img-box img {
@@ -380,8 +313,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.22));
-      transition: transform 0.2s ease;
     }
 
     .bonus-title {
@@ -408,7 +339,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -416,7 +347,6 @@
       padding: 20px;
       cursor: zoom-out;
       user-select: none;
-      overscroll-behavior: contain;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -425,12 +355,10 @@
     }
 
     .png-zoom-overlay img {
-      width: min(88vw, 520px);
-      height: min(68vh, 520px);
+      width: min(88vw, 480px);
+      height: min(65vh, 480px);
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0px 18px 24px rgba(0, 0, 0, 0.65));
-      animation: pngPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .png-zoom-label {
@@ -444,18 +372,6 @@
       font-size: 18px;
       letter-spacing: 0.8px;
       text-align: center;
-      animation: pngPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes pngPop {
-      from {
-        opacity: 0;
-        transform: scale(0.82);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
     }
 
     /* =========================================================
@@ -466,8 +382,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-bottom: 26px;
-      content-visibility: auto;
-      contain-intrinsic-size: 620px;
     }
 
     .product-grid.needs-selection {
@@ -479,7 +393,6 @@
       .product-grid {
         grid-template-columns: 1fr;
         gap: 12px;
-        contain-intrinsic-size: 1240px;
       }
     }
 
@@ -490,23 +403,9 @@
       background: var(--white);
       position: relative;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    @media (hover: hover) {
-      .product-card:hover {
-        background: var(--light-pink);
-      }
-      .product-card:hover .product-img-box img {
-        transform: scale(1.05);
-      }
-    }
-
-    .product-card:active {
-      transform: translate(1px, 1px);
     }
 
     .product-card input[type="radio"] {
@@ -523,26 +422,25 @@
       background: var(--light-pink);
       border: 3px solid var(--black);
       box-shadow: 5px 5px 0px var(--black);
-      transform: translate(-2px, -2px);
     }
 
     .product-img-box {
       width: 100%;
-      height: 230px;
-      background: var(--stage-gradient);
+      height: 220px;
+      background-color: #ffd3ee;
       border: 2px solid var(--black);
       margin-bottom: 10px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 6px;
       position: relative;
     }
 
-    @media (max-width: 520px) {
-      .product-img-box {
-        height: 215px;
+    @media (min-width: 769px) {
+      .product-img-box, .bonus-img-box {
+        background: radial-gradient(circle at 50% 48%, #fff7fc 0%, #ffc6e8 52%, #ff79cb 100%);
       }
     }
 
@@ -551,21 +449,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: transform 0.18s ease, opacity 0.15s ease;
-    }
-
-    .tshirt-layer {
-      position: absolute;
-      inset: 4px;
-      width: calc(100% - 8px) !important;
-      height: calc(100% - 8px) !important;
-      margin: auto;
-    }
-
-    .tshirt-layer.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
     }
 
     .flip-btn {
@@ -585,13 +468,10 @@
       box-shadow: 2px 2px 0px var(--black);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.1s ease, color 0.1s ease;
     }
 
-    .flip-btn:hover,
     .flip-btn:active {
       background: var(--pink);
-      color: var(--white);
       border-color: var(--black);
     }
 
@@ -619,7 +499,6 @@
       color: #444;
     }
 
-    /* Custom Brutalist Select Dropdown (16px on mobile prevents iOS Safari auto-zoom) */
     select {
       width: 100%;
       min-height: 44px;
@@ -648,11 +527,6 @@
     /* =========================================================
        SECTION 3: DELIVERY DETAILS
        ========================================================= */
-    .delivery-section {
-      content-visibility: auto;
-      contain-intrinsic-size: 460px;
-    }
-
     .field {
       margin-bottom: 14px;
     }
@@ -688,6 +562,20 @@
       resize: vertical;
     }
 
+    .field-hint {
+      font-size: 10px;
+      font-weight: 700;
+      color: #555;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .field-invalid {
+      border-color: var(--pink) !important;
+      background: var(--light-pink) !important;
+      box-shadow: 3px 3px 0px var(--pink) !important;
+    }
+
     .error-banner {
       display: none;
       background: var(--black);
@@ -716,11 +604,6 @@
       cursor: pointer;
       margin-top: 14px;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s ease;
-    }
-
-    .submit-btn:hover:not(:disabled) {
-      background: #e6289b;
     }
 
     .submit-btn:active:not(:disabled) {
@@ -822,15 +705,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track,
-      .png-zoom-overlay img,
-      .png-zoom-label {
-        animation: none;
-      }
-      .hero-book-stage > img.book-page,
-      .bonus-card,
-      .bonus-img-box img,
-      .product-img-box img {
+      .hero-book-img,
+      .book-dot {
         transition: none;
       }
     }
@@ -841,16 +717,7 @@
   <main class="container">
     
     <div class="top-bar">
-      <div class="marquee-track">
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-      </div>
-      <div class="marquee-track" aria-hidden="true">
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-        <span>HOTEL CREATIVE // DON'T CALL</span>
-      </div>
+      HOTEL CREATIVE // DON'T CALL
     </div>
 
     <h1>HOTEL'S 15TH ANNIVERSARY COLLECTION</h1>
@@ -869,17 +736,14 @@
       <div class="section-title">1. INCLUDED IN EVERY BOX</div>
 
       <div class="featured-book-card">
-        <!-- Main Hero Book Stage -->
-        <div class="hero-book-stage" id="book-img-box" role="button" tabindex="0" aria-label="Flip pages of the Hotel 15 Anniversary Book" title="Click or swipe book to flip pages">
+        <div class="hero-book-stage" id="book-img-box" role="button" tabindex="0" aria-label="Flip pages of the Hotel 15 Anniversary Book">
           <div class="book-dots" aria-hidden="true">
             <span class="book-dot is-active"></span>
             <span class="book-dot"></span>
             <span class="book-dot"></span>
           </div>
 
-          <img src="hotel_book.png" id="book-front" class="book-page is-active" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Title Cover">
-          <img src="open_page1.png" id="book-open" class="book-page" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Open Page">
-          <img src="hotel_book_back.png" id="book-back" class="book-page" decoding="sync" fetchpriority="high" alt="Hotel 15 Anniversary Book Back Cover">
+          <img src="hotel_book.png" id="hero-book-img" class="hero-book-img" alt="Hotel 15 Anniversary Book Title Cover">
         </div>
 
         <div class="hero-book-meta">
@@ -887,7 +751,6 @@
           <div class="item-desc" style="margin-bottom: 0;">15 years of Hotel Creative in print. Tap the book to flick through the pages.</div>
         </div>
 
-        <!-- Clickable Toggle Divider + Collapsible Accessory Cards -->
         <button type="button" class="bonus-toggle-btn" id="bonus-toggle-btn" aria-expanded="false" aria-controls="bonus-grid">
           <span>+ ALSO INCLUDED IN EVERY BOX</span>
           <span class="bonus-toggle-status" id="bonus-toggle-status">SHOW +</span>
@@ -896,7 +759,7 @@
         <div class="bonus-grid" id="bonus-grid" hidden>
           <button type="button" class="bonus-card" data-zoom-src="tape_measure1.png" data-zoom-title="HOTEL TAPE MEASURE">
             <div class="bonus-img-box">
-              <img src="tape_measure1.png" loading="lazy" decoding="async" alt="Hotel Tape Measure">
+              <img src="tape_measure1.png" loading="lazy" alt="Hotel Tape Measure">
             </div>
             <div>
               <div class="bonus-title">HOTEL TAPE MEASURE</div>
@@ -906,7 +769,7 @@
 
           <button type="button" class="bonus-card" data-zoom-src="Bob.png" data-zoom-title="BOB THE FOB">
             <div class="bonus-img-box">
-              <img src="Bob.png" loading="lazy" decoding="async" alt="Bob The Fob">
+              <img src="Bob.png" loading="lazy" alt="Bob The Fob">
             </div>
             <div>
               <div class="bonus-title">BOB THE FOB</div>
@@ -926,7 +789,7 @@
           <input type="radio" name="chosen_item" value="Hotel Hoodie" required>
           <div>
             <div class="product-img-box">
-              <img src="hoodie.png" loading="lazy" decoding="async" alt="Hotel Hoodie">
+              <img src="hoodie.png" loading="lazy" alt="Hotel Hoodie">
             </div>
             <div class="item-title">HOTEL HOODIE</div>
             <div class="item-desc">Heavyweight Embroidered Hoodie</div>
@@ -946,8 +809,7 @@
           <input type="radio" name="chosen_item" value="Hotel T-Shirt">
           <div>
             <div class="product-img-box" id="tshirt-img-box">
-              <img src="tshirt.png" id="tshirt-front" class="tshirt-layer" loading="lazy" decoding="async" alt="Hotel T-Shirt Front">
-              <img src="tshirt1.png" id="tshirt-back" class="tshirt-layer is-hidden" loading="lazy" decoding="async" alt="Hotel T-Shirt Back">
+              <img src="tshirt.png" id="tshirt-img" loading="lazy" alt="Hotel T-Shirt Front">
               <button type="button" class="flip-btn" id="flip-tshirt-btn" aria-label="Toggle T-Shirt front and back view">BACK ↻</button>
             </div>
             <div class="item-title">HOTEL T-SHIRT</div>
@@ -968,7 +830,7 @@
           <input type="radio" name="chosen_item" value="Hotel Cap">
           <div>
             <div class="product-img-box">
-              <img src="cap.png" loading="lazy" decoding="async" alt="Hotel Cap">
+              <img src="cap.png" loading="lazy" alt="Hotel Cap">
             </div>
             <div class="item-title">HOTEL CAP</div>
             <div class="item-desc">Embroidered Cotton Cap</div>
@@ -981,7 +843,7 @@
           <input type="radio" name="chosen_item" value="Hotel x Piston Gin">
           <div>
             <div class="product-img-box">
-              <img src="piston_gin.png" loading="lazy" decoding="async" alt="Hotel x Piston Gin">
+              <img src="piston_gin.png" loading="lazy" alt="Hotel x Piston Gin">
             </div>
             <div class="item-title">HOTEL X PISTON GIN</div>
             <div class="item-desc">‘Juicy Peachy Gin’ (70cl)</div>
@@ -992,7 +854,7 @@
       </div>
 
       <!-- SECTION 3: DELIVERY DETAILS -->
-      <div class="delivery-section">
+      <div>
         <div class="section-title">3. DELIVERY DETAILS</div>
 
         <div class="field">
@@ -1013,6 +875,7 @@
         <div class="field">
           <label for="address">Delivery Address *</label>
           <textarea id="address" name="address" autocomplete="street-address" enterkeyhint="next" required placeholder="Street address, building/flat, city, and postcode"></textarea>
+          <div class="field-hint">Include full street, city &amp; postcode/ZIP for courier dispatch.</div>
         </div>
 
         <div class="field">
@@ -1050,50 +913,73 @@
   </div>
 
   <script>
-    // Hero Book Smooth Crossfade Flip + Touch Swipe Support (Pre-decoded in GPU VRAM)
+    // Safe Single-Image Book Page Flip with Smooth Fade & Scale Transition
     const bookImgBox = document.getElementById('book-img-box');
+    const heroBookImg = document.getElementById('hero-book-img');
     const bookDots = document.querySelectorAll('.book-dot');
-    const bookViews = [
-      document.getElementById('book-front'),
-      document.getElementById('book-open'),
-      document.getElementById('book-back')
+
+    const bookSlides = [
+      { src: 'hotel_book.png', alt: 'Hotel 15 Anniversary Book Title Cover' },
+      { src: 'open_page1.png', alt: 'Hotel 15 Anniversary Book Open Page' },
+      { src: 'hotel_book_back.png', alt: 'Hotel 15 Anniversary Book Back Cover' }
     ];
 
-    bookViews.forEach(img => {
-      if (img.decode) img.decode().catch(() => {});
-    });
-
     let currentBookIndex = 0;
+    let isFlippingBook = false;
 
     function flipBookPage(direction = 1) {
-      const prev = currentBookIndex;
-      currentBookIndex = (currentBookIndex + direction + bookViews.length) % bookViews.length;
+      if (isFlippingBook) return;
+      isFlippingBook = true;
 
-      bookViews[prev].classList.remove('is-active');
-      bookViews[currentBookIndex].classList.add('is-active');
+      const prev = currentBookIndex;
+      currentBookIndex = (currentBookIndex + direction + bookSlides.length) % bookSlides.length;
 
       bookDots[prev].classList.remove('is-active');
       bookDots[currentBookIndex].classList.add('is-active');
+
+      heroBookImg.classList.add('is-fading');
+      setTimeout(() => {
+        const nextSlide = bookSlides[currentBookIndex];
+        heroBookImg.onload = () => {
+          heroBookImg.classList.remove('is-fading');
+          isFlippingBook = false;
+        };
+        heroBookImg.onerror = () => {
+          heroBookImg.classList.remove('is-fading');
+          isFlippingBook = false;
+        };
+        heroBookImg.src = nextSlide.src;
+        heroBookImg.alt = nextSlide.alt;
+        if (heroBookImg.complete) {
+          heroBookImg.classList.remove('is-fading');
+          isFlippingBook = false;
+        }
+      }, 110);
     }
 
-    let pointerStartX = null;
-    let pointerStartY = null;
+    let touchStartX = null;
+    let touchStartY = null;
 
-    bookImgBox.addEventListener('pointerdown', function(e) {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      pointerStartX = e.clientX;
-      pointerStartY = e.clientY;
-    });
+    bookImgBox.addEventListener('touchstart', function(e) {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
 
-    bookImgBox.addEventListener('pointerup', function(e) {
-      if (pointerStartX === null) return;
-      const dx = e.clientX - pointerStartX;
-      const dy = e.clientY - pointerStartY;
-      pointerStartX = null;
-      pointerStartY = null;
+    bookImgBox.addEventListener('touchend', function(e) {
+      if (touchStartX === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
 
       if (Math.abs(dy) > 35 && Math.abs(dy) > Math.abs(dx)) return;
+      e.preventDefault();
       flipBookPage(dx > 35 ? -1 : 1);
+    });
+
+    bookImgBox.addEventListener('click', function() {
+      flipBookPage(1);
     });
 
     bookImgBox.addEventListener('keydown', function(e) {
@@ -1116,15 +1002,9 @@
       bonusToggleBtn.setAttribute('aria-expanded', String(nextState));
       bonusGrid.hidden = !nextState;
       bonusToggleStatus.textContent = nextState ? 'HIDE −' : 'SHOW +';
-
-      if (nextState) {
-        bonusGrid.querySelectorAll('img').forEach(img => {
-          if (img.decode) img.decode().catch(() => {});
-        });
-      }
     });
 
-    // Floating PNG-Only Zoom with Focus Management & Body Scroll Lock
+    // Floating PNG-Only Zoom
     const pngZoomOverlay = document.getElementById('png-zoom-overlay');
     const pngZoomImg = document.getElementById('png-zoom-img');
     const pngZoomLabel = document.getElementById('png-zoom-label');
@@ -1155,20 +1035,14 @@
     pngZoomOverlay.addEventListener('click', closePngZoom);
 
     document.addEventListener('keydown', (e) => {
-      if (!pngZoomOverlay.hidden) {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          closePngZoom();
-        } else if (e.key === 'Tab') {
-          e.preventDefault();
-          pngZoomOverlay.focus();
-        }
+      if (!pngZoomOverlay.hidden && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        closePngZoom();
       }
     });
 
-    // Seamless Front / Back T-Shirt Button Toggle
-    const tshirtFront = document.getElementById('tshirt-front');
-    const tshirtBack = document.getElementById('tshirt-back');
+    // Single-Image Front / Back T-Shirt Button Toggle
+    const tshirtImg = document.getElementById('tshirt-img');
     const flipTshirtBtn = document.getElementById('flip-tshirt-btn');
     let showingFront = true;
 
@@ -1177,18 +1051,18 @@
       e.stopPropagation();
 
       if (showingFront) {
-        tshirtFront.classList.add('is-hidden');
-        tshirtBack.classList.remove('is-hidden');
+        tshirtImg.src = 'tshirt1.png';
+        tshirtImg.alt = 'Hotel T-Shirt Back';
         flipTshirtBtn.textContent = 'FRONT ↻';
       } else {
-        tshirtBack.classList.add('is-hidden');
-        tshirtFront.classList.remove('is-hidden');
+        tshirtImg.src = 'tshirt.png';
+        tshirtImg.alt = 'Hotel T-Shirt Front';
         flipTshirtBtn.textContent = 'BACK ↻';
       }
       showingFront = !showingFront;
     });
 
-    // Fast O(1) Class-Based Selection State + Dropdown Auto-Select
+    // Selection State + Dropdown Auto-Select
     const productGrid = document.getElementById('product-grid');
     const productCards = productGrid.querySelectorAll('.product-card');
     const hoodieSizeSelect = document.getElementById('hoodie_size');
@@ -1225,7 +1099,77 @@
       });
     });
 
-    // Debounced SessionStorage Draft Persistence
+    // UK Postcode Auto-Formatter & Courier Contact Validation
+    const contactInput = document.getElementById('contact');
+    const addressInput = document.getElementById('address');
+
+    function formatUkPostcodesInText(text) {
+      // Matches standard UK postcode patterns (e.g. ec1a1bb, sw1a 2aa, m1 1ae, b33 8th)
+      return text.replace(/\b([a-z]{1,2}\d[a-z\d]?)\s*(\d[a-z]{2})\b/gi, (_, outward, inward) => {
+        return outward.toUpperCase() + ' ' + inward.toUpperCase();
+      });
+    }
+
+    function validateCourierContact(raw) {
+      const val = raw.trim();
+      if (!val) return { valid: true };
+
+      if (val.includes('@')) {
+        // Basic email validation catching typos like "alex@agency" without a TLD
+        const emailOk = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(val);
+        return emailOk
+          ? { valid: true }
+          : { valid: false, message: 'PLEASE ENTER A VALID EMAIL ADDRESS (E.G. ALEX@AGENCY.COM) OR MOBILE NUMBER.' };
+      }
+
+      // Phone number check: must have 7–15 digits and only valid phone punctuation
+      const digitsOnly = val.replace(/\D/g, '');
+      const charsOk = /^[+\d\s().-]+$/.test(val);
+      if (charsOk && digitsOnly.length >= 7 && digitsOnly.length <= 15) {
+        return { valid: true };
+      }
+
+      return {
+        valid: false,
+        message: 'COURIER CONTACT MUST BE A VALID EMAIL (E.G. NAME@AGENCY.COM) OR MOBILE NUMBER.'
+      };
+    }
+
+    function validateDeliveryAddress(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        return { valid: false, message: 'PLEASE ENTER YOUR DELIVERY ADDRESS.' };
+      }
+      // Require at least 2 parts (e.g. street + town/postcode) and at least one number or postcode
+      const parts = trimmed.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      const hasNumberOrPostcode = /\d/.test(trimmed);
+      if (trimmed.length < 10 || (parts.length < 2 && !hasNumberOrPostcode)) {
+        return {
+          valid: false,
+          message: 'PLEASE INCLUDE YOUR FULL STREET ADDRESS, CITY, AND POSTCODE / ZIP.'
+        };
+      }
+      return { valid: true };
+    }
+
+    addressInput.addEventListener('blur', function() {
+      const formatted = formatUkPostcodesInText(addressInput.value);
+      if (formatted !== addressInput.value) {
+        addressInput.value = formatted;
+        saveDraft();
+      }
+      addressInput.classList.remove('field-invalid');
+    });
+
+    contactInput.addEventListener('input', function() {
+      contactInput.classList.remove('field-invalid');
+    });
+
+    addressInput.addEventListener('input', function() {
+      addressInput.classList.remove('field-invalid');
+    });
+
+    // SessionStorage Draft Persistence
     const DRAFT_KEY = 'hc15_order_draft_v1';
     const form = document.getElementById('order-form');
     const draftFields = ['name', 'company', 'courier_contact', 'address', 'delivery_notes', 'hoodie_size', 'tshirt_size'];
@@ -1271,7 +1215,7 @@
       if (el) el.addEventListener('input', saveDraft, { passive: true });
     });
 
-    // Safe DOM Helper to Prevent XSS in Order Recap
+    // Safe DOM Helper for Order Recap
     function appendRecapRow(container, label, value) {
       const row = document.createElement('div');
       const strong = document.createElement('strong');
@@ -1281,7 +1225,7 @@
       container.appendChild(row);
     }
 
-    // Form Submission Handler with Network Timeout Guard
+    // Form Submission Handler
     const successScreen = document.getElementById('success-screen');
     const orderRecap = document.getElementById('order-recap');
     const submitBtn = document.getElementById('submit-btn');
@@ -1291,6 +1235,7 @@
       errorBanner.textContent = '⚠ ' + message;
       errorBanner.style.display = 'block';
       if (focusEl) {
+        focusEl.classList.add('field-invalid');
         focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         if (typeof focusEl.focus === 'function') focusEl.focus({ preventScroll: true });
       }
@@ -1300,10 +1245,11 @@
       e.preventDefault();
       errorBanner.style.display = 'none';
       errorBanner.textContent = '';
+      contactInput.classList.remove('field-invalid');
+      addressInput.classList.remove('field-invalid');
 
       const chosenRadio = document.querySelector('input[name="chosen_item"]:checked');
       const nameInput = document.getElementById('name');
-      const addressInput = document.getElementById('address');
 
       if (!chosenRadio) {
         productGrid.classList.add('needs-selection');
@@ -1316,8 +1262,17 @@
         return;
       }
 
-      if (!addressInput.value.trim()) {
-        showError('PLEASE ENTER YOUR DELIVERY ADDRESS.', addressInput);
+      const contactCheck = validateCourierContact(contactInput.value);
+      if (!contactCheck.valid) {
+        showError(contactCheck.message, contactInput);
+        return;
+      }
+
+      // Auto-format UK postcodes before validating & submitting
+      addressInput.value = formatUkPostcodesInText(addressInput.value);
+      const addressCheck = validateDeliveryAddress(addressInput.value);
+      if (!addressCheck.valid) {
+        showError(addressCheck.message, addressInput);
         return;
       }
 
